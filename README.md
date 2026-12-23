@@ -1,46 +1,44 @@
-## Telegram messenger for Android
+# UZGRAM for Android
 
-[Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.
-This repo contains the official source code for [Telegram App for Android](https://play.google.com/store/apps/details?id=org.telegram.messenger).
+UZGRAM is an unofficial Android messaging client based on the official Telegram Android source code. It is an independent project and is not endorsed by Telegram.
 
-## Creating your Telegram Application
+## Project status
 
-We welcome all developers to use our API and source code to create applications on our platform.
-There are several things we require from **all developers** for the moment.
+This repository is the Android application source. The current baseline follows upstream Telegram Android **13.4.6 (7421)**. Branding and further UZGRAM-specific changes are maintained on this fork.
 
-1. [**Obtain your own api_id**](https://core.telegram.org/api/obtaining_api_id) for your application.
-2. Please **do not** use the name Telegram for your app — or make sure your users understand that it is unofficial.
-3. Kindly **do not** use our standard logo (white paper plane in a blue circle) as your app's logo.
-3. Please study our [**security guidelines**](https://core.telegram.org/mtproto/security_guidelines) and take good care of your users' data and privacy.
-4. Please remember to publish **your** code too in order to comply with the licences.
+## Build requirements
 
-### API, Protocol documentation
+Follow the upstream build requirements and instructions:
+- Android Studio 2025.1.4
+- Android SDK 36
+- Android NDK 27.2.12479018
+- JDK 17
 
-Telegram API manuals: https://core.telegram.org/api
+Clone with submodules:
 
-MTproto protocol manuals: https://core.telegram.org/mtproto
+```bash
+git clone --recursive --shallow-submodules https://github.com/zafarbekz843-sudo/Uzgram.git
+cd Uzgram
+```
 
-### Compilation Guide
+If submodules were not downloaded:
 
-**Note**: In order to support [reproducible builds](https://core.telegram.org/reproducible-builds), this repo contains dummy release.keystore,  google-services.json and filled variables inside BuildVars.java. Before publishing your own APKs please make sure to replace all these files with your own.
+```bash
+git submodule update --init --recursive --depth=1
+```
 
-You will require Android Studio 2025.1.4, Android NDK 27.2.12479018 and Android SDK 36.
+Open the repository in Android Studio. Before publishing a production build, configure your own Telegram API credentials in `TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java`, your Firebase configuration, and a private release signing key. Do not publish with upstream sample credentials or debug signing.
 
-1. Clone the Telegram source code with its submodules:
-   ```bash
-   git clone --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git Telegram
-   ```
-   In case you forgot the `--recursive` flag, change to the `Telegram` directory and run:
-   ```bash
-   git submodule init && git submodule update --init --recursive --depth=1
-   ```
-2. Copy your release.keystore into TMessagesProj/config
-3. Fill out RELEASE_KEY_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_STORE_PASSWORD in gradle.properties to access your  release.keystore
-4.  Go to https://console.firebase.google.com/, create two android apps with application IDs org.telegram.messenger and org.telegram.messenger.beta, turn on firebase messaging and download google-services.json, which should be copied to the same folder as TMessagesProj.
-5. Open the project in the Studio (note that it should be opened, NOT imported).
-6. Fill out values in TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java – there’s a link for each of the variables showing where and which data to obtain.
-7. You are ready to compile Telegram.
+## Roadmap
 
-### Localization
+- UZGRAM app branding and Uzbekistan-inspired launcher icon
+- Uzbek language as the preferred interface language
+- Preserve Telegram messaging, groups, channels, calls, media, and security features
+- Optimize and test on Android 11 and lower-memory devices
+- Automated APK builds and release checks
 
-We moved all translations to https://translations.telegram.org/en/android/. Please use it.
+## Upstream and license
+
+This project is derived from [TelegramMessenger/Telegram-Android](https://github.com/TelegramMessenger/Telegram-Android). The upstream project is licensed under **GPL-2.0**. This fork retains the upstream license and notices. If you distribute modified binaries, provide the corresponding source code and comply with GPL-2.0.
+
+See [LICENSE](LICENSE) and the upstream repository for original notices and build guidance.
